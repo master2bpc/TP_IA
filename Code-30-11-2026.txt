@@ -1,0 +1,21 @@
+print(modele1.score(Xent,Yent))
+print(modele2.score(Xent,Yent))
+print(r2_score(Yent,a*Xent**2+b*Xent+c))
+
+print(modele1.score(Xtest, Ytest))
+print(modele2.score(Xtest, Ytest))
+print(r2_score(Ytest,a*Xtest**2+b*Xtest+c))
+
+print(modele1.predict([[150]]))
+print(modele2.predict([[150]]))
+print(a*150**2+b*150+c)
+
+plt.scatter(X, Y, color="black")
+plt.plot(X, modele1.predict(X), color="red", label="Régression linéaire")
+plt.plot(X, modele2.predict(X), color="green", label="Arbre de décision")
+plt.plot(X, a*X**2+b*X+c, color="blue", label="Régression polynomiale de degré 2")
+plt.legend()
+plt.show()
+
+from sklearn.tree import plot_tree
+plot_tree(modele2)
