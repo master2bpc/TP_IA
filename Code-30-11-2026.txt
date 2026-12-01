@@ -1,3 +1,29 @@
+import pandas
+import numpy as np
+import matplotlib.pyplot as plt
+
+T2 = pandas.read_csv("T2.csv")
+
+X = T2[["Temperature (°C)"]]
+Y = T2["Enzyme Activity (UI)"]
+
+plt.scatter(X, Y)
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor 
+from sklearn.metrics import r2_score
+
+Xent,Xtest,Yent,Ytest = train_test_split(X,Y,test_size=0.2,random_state=6)
+
+modele1 = LinearRegression()
+modele1.fit(Xent, Yent);
+
+modele2 = DecisionTreeRegressor()
+modele2.fit(Xent,Yent);
+
+a,b,c = np.polyfit(Xent.squeeze(),Yent,2)
+
 print(modele1.score(Xent,Yent))
 print(modele2.score(Xent,Yent))
 print(r2_score(Yent,a*Xent**2+b*Xent+c))
